@@ -1,0 +1,8 @@
+# app.wazora.app: the subdomain root is public_html/app.
+# Route every request into the Laravel public/ folder so that .env,
+# vendor/, app/ and other source files are never served directly.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
